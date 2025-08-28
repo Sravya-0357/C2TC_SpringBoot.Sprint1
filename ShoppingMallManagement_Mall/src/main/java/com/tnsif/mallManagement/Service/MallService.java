@@ -1,11 +1,12 @@
-package com.tnsif.mallManagement;
-
+package com.tnsif.mallManagement.Service;
 
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.tnsif.mallManagement.Entity.Mall;
+import com.tnsif.mallManagement.Repository.MallRepo;
 
 import jakarta.transaction.Transactional;
 

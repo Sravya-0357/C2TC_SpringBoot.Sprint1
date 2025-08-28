@@ -1,4 +1,4 @@
-package com.tnsif.mallManagement;
+package com.tnsif.mallManagement.Controller;
 
 import java.util.List;
 
@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.tnsif.mallManagement.Entity.Mall;
+import com.tnsif.mallManagement.Service.MallService;
 
 import jakarta.persistence.NoResultException;
 
@@ -49,6 +51,7 @@ public class MallController {
             existing.setLocation(updatedMall.getLocation());
             existing.setOwnerName(updatedMall.getOwnerName());
             existing.setTotalShops(updatedMall.getTotalShops());
+            existing.setContactNumber(updatedMall.getContactNumber()); // ✅ added
             service.update(existing);
             return new ResponseEntity<>(existing, HttpStatus.OK);
         } catch (NoResultException e) {

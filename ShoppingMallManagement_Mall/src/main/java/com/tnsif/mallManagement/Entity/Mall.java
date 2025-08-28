@@ -1,4 +1,4 @@
-package com.tnsif.mallManagement;
+package com.tnsif.mallManagement.Entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,17 +23,21 @@ public class Mall {
     @Column(name = "total_shops")
     private int totalShops;
 
+    @Column(name = "contact_number")
+    private String contactNumber;   // ✅ 6th variable
+
     public Mall() {
         super();
     }
 
-    public Mall(int mallId, String mallName, String location, String ownerName, int totalShops) {
+    public Mall(int mallId, String mallName, String location, String ownerName, int totalShops, String contactNumber) {
         super();
         this.mallId = mallId;
         this.mallName = mallName;
         this.location = location;
         this.ownerName = ownerName;
         this.totalShops = totalShops;
+        this.contactNumber = contactNumber;
     }
 
     public int getMallId() {
@@ -76,5 +80,11 @@ public class Mall {
         this.totalShops = totalShops;
     }
 
-   }
+    public String getContactNumber() {
+        return contactNumber;
+    }
 
+    public void setContactNumber(String contactNumber) {
+        this.contactNumber = contactNumber;
+    }
+}
